@@ -1,38 +1,49 @@
-# Tobi Ogunsina — Portfolio
+# t2oguns.github.io
 
-A responsive, single-page portfolio built with React, Vite, and Tailwind CSS. It introduces Tobi, highlights selected software and robotics projects, and includes background, skills, résumé, and contact information.
+My personal site: Markdown notes in `content/`, turned into plain HTML by `build.js`. No client-side JavaScript.
 
-## Run locally
+## Writing a post
 
-Use Node.js 24 and npm:
+Add a Markdown file to `content/blog/`. The file name becomes the address, so `content/blog/my-post.md` is published at `/blog/my-post/`.
+
+```md
+---
+title: My post
+date: 2027-01-31
+description: One sentence for search results and link previews.
+draft: true
+---
+
+Write here. Start headings at `##`; the title is already the `#`.
+```
+
+Delete `draft: true` to publish. Drafts are left off the site, but **this repository is public, so anything you push can be read on GitHub**.
+
+## Using Obsidian
+
+Open the `content/` folder as a vault. These work on the site too:
+
+- `[[note]]`, `[[note|label]]` and `[[note#heading]]` links. Posts list the pages that link to them.
+- `![[image.png]]`, with the image anywhere in `content/`. Add alt text with `![[image.png|alt text]]`.
+- `%%comments%%`, which are removed.
+
+Callouts, note embeds, math, and plugins are not supported.
+
+For new posts, turn on the core Templates plugin and set its folder to `_templates`. Files and folders starting with `_` or `.` are never published.
+
+## Preview and deploy
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Create and preview a production build:
+The preview is at http://localhost:4000 and includes drafts. Refresh to see edits. `npm run build` writes the published version to `dist/`.
 
-```sh
-npm run build
-npm run preview
-```
+Pushing to `main` deploys through GitHub Actions.
 
-## Site content
+## Everything else
 
-- **Projects:** Asoro Languages, a language-learning platform; BLNC, a self-balancing robotics project; and wangetal, an AI-powered research discovery platform.
-- **About:** Computer science studies at Texas A&M University, interests, and grouped skills.
-- **Résumé:** `public/resume.pdf`, linked from the About section.
-- **Contact:** Email, GitHub, and LinkedIn links.
-
-Update profile details and skills in `src/data/profile.js`, and project descriptions and links in `src/data/projects.js`. Place public assets in `public/`; reference them by paths relative to the Vite base.
-
-## Deployment
-
-The site is published at [t2oguns.github.io](https://t2oguns.github.io/) using GitHub Pages with the GitHub Actions workflow in `.github/workflows/deploy.yml`. The workflow builds the site and deploys the contents of `dist/` when changes are pushed to `main`; it can also be started manually from the Actions tab.
-
-GitHub Pages should use **GitHub Actions** as its build and deployment source. `vite.config.js` sets the base path to `/` for this user-site repository.
-
-## Accessibility and appearance
-
-The page uses semantic sections, in-page navigation, a skip link, visible keyboard focus, responsive layouts, and reduced-motion support. The maroon color scheme is available in light and dark themes; the theme follows the system preference by default and remembers a manual selection when browser storage is available.
+- `content/index.md`, `content/about.md`: the other pages
+- `content/blog.md`: the blog page; `{{posts}}` is replaced by the list of posts
+- `public/`: résumé, favicon, and `style.css`
